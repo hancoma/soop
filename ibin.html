@@ -1,0 +1,452 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>박세라 최신 시그목록</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      padding: 40px;
+      background: linear-gradient(to right, #fff1f7, #f0f4ff);
+      color: #111;
+    }
+    .wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    img.logo {
+      width: 220px;
+      display: block;
+      margin: 0 auto 30px auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h1 {
+      font-size: 30px;
+      color: #ffa6bf;
+      margin-bottom: 10px;
+    }
+    input[type="text"] {
+      display: block;
+      margin: 20px auto;
+      padding: 10px;
+      font-size: 16px;
+      width: 320px;
+      border: 1.5px solid #ffa6bf;  /* 테두리 색 적용 */
+      border-radius: 8px;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+    }
+    .table-container {
+      height: 500px;
+      overflow-y: auto;
+      margin: 0 auto;
+      max-width: 520px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      background: white;
+      border: 2px solid #ffa6bf;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 16px;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 15px;
+      border-bottom: 1px solid #eee;
+    }
+    th {
+      background: #f6f6f6;
+      cursor: pointer;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+    th.sortable:hover {
+      background-color: #eaeaea;
+    }
+    td.price {
+      width: 80px;
+      font-weight: bold;
+      color: #444;
+    }
+    .count {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+   
+    <h1>아이빈 최신 시그목록</h1>
+    <input type="text" id="searchInput" placeholder="곡 제목으로 검색 (예: Sera up)">
+  </div>
+
+  <div class="table-container">
+    <table id="sigTable">
+      <thead>
+        <tr>
+          <th class="sortable" id="sortPrice">번호 ▼</th>
+          <th>제목</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="count" id="countInfo"></div>
+
+  <script>
+    const sigData = `100 dance
+101 sexydance
+104 러브미
+107 왠지
+109 솜사탕
+110 In the club
+111 A 
+112 진압해
+118 이머전시
+120 호시탐탐
+121 바나나차차
+122 던던댄스
+124 폼 미쳤다
+125 벌룬 인 러브
+126 이게 사랑이지 
+127 킥드베
+129 버터플라이
+130 외모체크
+132 제로투
+135 테디베어
+138 팬서비스
+140 아이러브유
+143 최애의 아이
+144 like
+146 빛을따라서
+147 섹시푸드
+148 핑크레이디
+149 애프터 라이크
+150 삐끼삐끼
+151 버블
+152 꽁냥이
+153 롤러코스터
+154 나랑사귈래
+155 자기야 화풀어
+156 우유 
+159 푸키
+160 Hot
+161 홀드업
+162 바니바니
+166 괜찮아
+168 퍼킹뱅어
+170 포켓몬
+172 니코니코니
+175 첫만남
+177 attitude
+178 킹받쥬
+181 L. S. D
+183 hand up
+184 무아
+185 나니가스키
+187 베이프
+188 W.T.F
+189 스윙
+190 공주들아
+191 라피스
+192 give me more
+193 알려줄게
+195 포켓로켓
+196 야메떼구다사이
+198 러브
+199 JUMP
+200 썸머타임
+201 암흑챌린지
+202 EDM
+203 stargazers
+204 도어
+205 호영레이블
+206 묵찌빠
+207 소다팝
+208 야메떼
+209 붐붐베이
+210 이꾸요잇
+211 헤비머신건
+212 its that time
+213 빌려온 고양이
+218 간바레
+219 아헤가오
+220 센세
+222 A.P.T
+223 고민중독
+227 내이름 맑음
+228 i wonder
+229 종소리
+234 라라리라라
+242 너와의 모든지금
+243 이라이라
+244 그래비티
+245 바우치
+252 밤을달리다
+255 목련개
+256 모또모또
+262 리와인드
+267 여름이었다
+272 러브시크
+277 컴트루
+284 팅커벨
+287 샤카부
+288 오빠바이러스
+299 유어바디
+300 살아있네
+301 라스트나잇
+302 모찌송
+303 만찬가
+304 헨타이
+305 end of the world
+306 FOX
+310 S.귀여워서미안해
+311 CASH
+312 키세스
+322 타이미
+323 다이스키
+332 크루엘썸머
+333 워터
+363 tie me down
+380 마녀배달부
+382 바이브레이터
+388 체인리듬
+400 터미널 
+402 헌더러
+403 Let's go
+404 호미들
+408 마티니
+424 나루토
+444 사기캐
+445 하트개
+455 CONTROL
+488 S.탕후루
+502 테크노
+504 여자단체댄스
+505 S.암흑챌린지
+515 드라군
+525 계엄령
+555 칙칙폭폭
+557 촉촉착착
+566 S.우유
+600 S. 핫해
+610 웨이백홈
+612 이노센스
+623 S.고민중독
+628 빈플단
+640 S.아이러브유
+646 the hights
+654 나이트댄서
+688 S.오빠바이러스
+700 세븐
+704 S.무아
+706 디스코테카
+746 S.러브쉐이크
+764 S.어마어마해
+777 오징어게임
+797 원라이프
+800 S.팬서비스
+833 ass up
+887 하이스트
+888 get the party 
+911 트월킹
+922 carry you
+1000 VIP @@@
+1001 10pro
+1002 cool쿨쿨
+1003 자박룡
+1004 이즈
+1005 욱찌
+1006 아저씨 
+1007 파이널 퀸스
+1008 나도8
+1009 철구
+1010 as love
+1011 when i get old
+1012 뉴부리맨
+1013 파티마홀딩스
+1014 이노레이블
+1015 슈퍼그랑죠
+1016 비빈
+1017 도브네
+1018 상하이불주먹
+1019 흑우나그네
+1020 [Y]바쁨
+1021 김떡락
+1022 디끄디끄
+1023 다니율응
+1024 도도로도
+1025 daffyduck
+1026 무야이겅
+1027 [ING]우영
+1028 해리포터
+1029 까스댄스댄스
+1030 앙드로
+1031 다키시메쿠마데
+1032 압구정푸들
+1033 구르르
+1034 클럽
+1035 swab
+1040 인생은쮀스
+1041 나비
+1042 라네트
+1043 나캉
+1044 카블라
+1045 존나섹시캐
+1046 존나사기캐
+1047 글로뤼맨유
+1048 AGN샤프
+1049 다니감지기
+1050 깨뭉
+1051 월림자
+1052 시바이누coin
+1053 레디501
+1054 도라이
+1055 바이오나노
+1056 오렌지신강원
+1057 잉며든로켓
+1059 오하
+1062 mbtious
+1065 출항
+1066 신사동푸우
+1067 땁3
+1068 슈퍼 퍼킹뱅어
+1069 올로르
+1070 주암지
+1072 멍지인
+1073 귀멸의 칼날
+1074 speglal qeeun
+1075 월플단청괴
+1076 콘치즈 
+1077 p.casso
+1078 쥬베이
+1079 칠둘기07
+1080 슈라
+1081 페라리v12
+1082 taemin
+1084 제빵사
+1086 a9886
+1087 반조흐
+1088 RISE
+1089 짜이
+1094 구르는다니
+1096 초월
+1097 코인러형규
+1098 웃어넘기기엔
+1102 light it up
+1107 1995
+1111 박아랏
+1112 야부리맨
+1122 중복확인
+1200 러빙Way
+1234 킹맛집
+1248 S쓰면N이되어줘
+1252 V12_멜로디
+1255 K . I . H
+1257 최윤입니다
+1277 만개화랑
+1333 주댕이이이
+1348 그녀가 웃잖아
+1428 STANCE
+1555 라네트
+1648 flowers
+1696 골타69
+1697 피카츄69
+1698 앞니69
+1777 티미 :)
+1812 슈퍼김인호
+2000 VVIP @@@
+2003 S.자꾸박는룡이
+2015 S.슈퍼그랑죠
+2019 S.흑우나그네
+2024 S.도도로도
+2025 S.앙드로
+2027 S.까스댄스댄스
+2041 S.ONER
+2042 S.나비
+2043 S.다니율응
+2047 S.다니감지기
+2048 S.카블라
+2049 S.이다인
+2052 S.시바이누coin 
+2066 S.GUMAYUSI
+2067 S.땁3
+2069 도파민69
+2076 S.콘치즈
+2087 S.반조흐
+2099 S.99
+2111 S.박아랏
+2112 S.야부리맨
+2125 S.V12_멜로디
+2222 2월2일2시2분
+2333 S.주댕이이이
+2345 S.킹맛집
+2542 이노레이블
+2666 #FAKER
+2696 S.골타69
+2697 S.피카츄69
+2698 S.앞니69
+2777 S.티미 :)
+2948 S.V12_멜로디
+2950 S.레디501
+2998 S.최윤입니다
+2999 S.라네트
+3000 MVP 
+3069 69어셈블
+3112 야부리맨
+3555 킹라네트
+5000 50K @@@
+10000 100K
+10027 킹까신
+11112 야부리맨
+15000 150K
+20000 200K
+30000 300K
+1099 #컹
+1058 오베R
+1188 메틴`;
+
+    const sigList = sigData.trim().split('\n').map(line => {
+      const [price, ...titleParts] = line.trim().split(' ');
+      return { price: parseInt(price), title: titleParts.join(' ') };
+    });
+
+    const tableBody = document.querySelector('#sigTable tbody');
+    const countInfo = document.getElementById('countInfo');
+
+    function renderTable(data) {
+      tableBody.innerHTML = data.map(sig => `
+        <tr>
+          <td class="price">${sig.price}</td>
+          <td>${sig.title}</td>
+        </tr>
+      `).join('');
+      countInfo.textContent = `총 ${data.length.toLocaleString()}개의 곡이 있습니다.`;
+    }
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      const keyword = e.target.value.toLowerCase();
+      const filtered = sigList.filter(sig => sig.title.toLowerCase().includes(keyword));
+      renderTable(filtered);
+    });
+
+    let ascending = true;
+    document.getElementById('sortPrice').addEventListener('click', () => {
+      ascending = !ascending;
+      const sorted = [...sigList].sort((a, b) => ascending ? a.price - b.price : b.price - a.price);
+      renderTable(sorted);
+      document.getElementById('sortPrice').textContent = ascending ? '번호 ▲' : '번호 ▼';
+    });
+
+    renderTable(sigList);
+  </script>
+</body>
+</html>
